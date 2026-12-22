@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>find-replace</title>
+
+<style>
+input {
+  border-radius: 3px;
+  background-color: #f2f2f2;
+  padding: 3px;
+}
+textarea {
+  border-radius: 3px;
+  background-color: #f2f2f2;
+  padding: 3px;
+}
+form {
+  border-radius: 3px;
+  background-color: #E2E3E9;
+  padding: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<form onsubmit="return searchReplace()">
+  <textarea id="input" rows="20" cols="100" autofocus></textarea><br/>
+  find: <input type="text" id="find" size="70" placeholder="'*' or /*/g (for regex)"/><br/>
+  replace: <input type="text" id="replace" size="70" placeholder="'*'"/><br/>
+  <input type="submit" value="Submit"/>
+  <button onclick="return revert()">Revert</button>
+</form>
+
+<script>
+var global_input = "";
+function searchReplace() {
+  let input = document.getElementById("input").value;
+  global_input = input;
+  let find = eval(document.getElementById("find").value);
+  let replace = eval(document.getElementById("replace").value);
+  let result = input.replace(find, replace);
+  document.getElementById("input").value = result;
+  document.getElementById("input").select();
+  return false;
+}
+function revert() {
+  document.getElementById("input").value = global_input;
+  return false;
+}
+</script>
+
+</body>
+</html>
